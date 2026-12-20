@@ -350,18 +350,25 @@ export function buildCustomerDirectWhatsAppUrl(customerPhone: string): string {
   return `https://wa.me/${normalizeWhatsAppNumber(customerPhone)}`;
 }
 
-export function buildTestimonialLink(orderId: string): string {
-  return `${PUBLIC_TESTIMONIAL_BASE_URL}?id=${encodeURIComponent(orderId)}`;
+export function buildTestimonialLink(orderId: string, baseUrl?: string): string {
+  const resolvedBase =
+    baseUrl?.trim() ||
+    (typeof window !== 'undefined' && window.location?.origin
+      ? `${window.location.origin}/testimoni`
+      : PUBLIC_TESTIMONIAL_BASE_URL);
+  const normalizedBase = resolvedBase.replace(/\/+$/, '');
+  return `${normalizedBase}?id=${encodeURIComponent(orderId)}`;
 }
 
 export function buildTestimonialWhatsAppUrl(
   customerName: string,
   customerPhone: string,
-  orderId: string = 'ORDER-123'
+  orderId: string = 'ORDER-123',
+  baseUrl?: string
 ): string {
   const cleanName = customerName.trim() || 'Pelanggan';
   const normalizedPhone = normalizeWhatsAppNumber(customerPhone);
-  const testimonialUrl = buildTestimonialLink(orderId);
+  const testimonialUrl = buildTestimonialLink(orderId, baseUrl);
   const message = `Halo Kak ${cleanName}, terima kasih telah mempercayakan dekorasi acara sakral kepada Aulia Dekorin. Tanpa perlu login, boleh bantu berikan ulasan bintang 1-5 serta ucapan kesan acara melalui tautan berikut: ${testimonialUrl}`;
   return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`;
 }
