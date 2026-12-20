@@ -1,0 +1,6 @@
+{
+  "name": "Aulia Dekorin",
+  "description": "Website portofolio publik dan Dashboard CRM internal untuk Aulia Dekorin, jasa dekorasi pernikahan dan lamaran di Denpasar, Bali.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
